@@ -6,7 +6,7 @@ Yash is a C++20 header-only minimal shell for embedded devices with support for 
 
 ![](https://raw.githubusercontent.com/bang-olufsen/yash/main/example/example.gif)
 
- It was created as a serial port shell but can be used for other interfaces as well by using `setPrint()`. The prompt can be customized with `setPrompt()` and commands are added as a std::array which can be constexpr to save memory. The command history size can be adjusted by the constructor (default 10). An example can be seen below (taken from [example.cpp](https://github.com/bang-olufsen/yash/blob/main/example/example.cpp) and what is demoed in the image above).
+ It was created as a serial port shell but can be used for other interfaces as well by using `setPrint()`. The prompt can be customized with `setPrompt()` and commands are added as a std::array which can be constexpr to save memory. The command history size is set by `commandHistorySize` in the `Yash::Config` template argument. An example can be seen below (taken from [example.cpp](https://github.com/bang-olufsen/yash/blob/main/example/example.cpp) and what is demoed in the image above).
 
 ```cpp
 #include <Yash.h>
@@ -31,7 +31,7 @@ int main()
     static constexpr auto commands = std::to_array<Yash::Command>({
         { "i2c read", "I2C read <addr> <reg> <bytes>", [](Yash::CommandArgs args) { i2c("read", args); }, 3 },
         { "i2c write", "I2C write <addr> <reg> <value>", [](Yash::CommandArgs args) { i2c("write", args); }, 3 },
-        { "info", "System info", [](const auto args) { info(args); }, 0 }, // OR auto if preffered
+        { "info", "System info", [](const auto args) { info(args); }, 0 }, // OR auto if preferred
     });
 
     Yash::Yash<config> yash(commands);

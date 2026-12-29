@@ -23,7 +23,7 @@ int main()
     static constexpr auto commands = std::to_array<Yash::Command>({
         { "i2c read", "I2C read <addr> <reg> <bytes>", [](Yash::CommandArgs args) { i2c("read", args); }, 3 },
         { "i2c write", "I2C write <addr> <reg> <value>", [](Yash::CommandArgs args) { i2c("write", args); }, 3 },
-        { "info", "System info", [](const auto args) { info(args); }, 0 }, // OR auto if preffered
+        { "info", "System info", [](const auto args) { info(args); }, 0 }, // OR auto if preferred
     });
 
     Yash::Yash<config> yash(commands);
