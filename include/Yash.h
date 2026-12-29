@@ -35,7 +35,7 @@ class Yash {
 public:
     /// @brief Constructor
     /// @param commands A reference to an array with the commands (can be constexpr if wanted)
-    /// @param commandHistorySize The size of the command history (default 10)
+    /// @note The size of the command history is set by TConfig.commandHistorySize
     constexpr Yash(CommandSpan commands)
         : m_commands(commands)
         , m_commandHistoryIndex(m_commandHistory.begin())
@@ -50,7 +50,7 @@ public:
     ~Yash() = default;
 
     /// @brief Sets the print function to be used
-    /// @param print The print funcion to be used
+    /// @param printFunction The print function to be used
     void setPrint(std::function<void(const char*)> printFunction) { m_printFunction = std::move(printFunction); }
 
     /// @brief Prints the specified text using the print function
@@ -76,7 +76,7 @@ public:
             if (!m_inputCommand.empty()) {
                 runCommand();
 
-                // Only add to history if so is allowed
+                // Only add to history if it is allowed
                 if (TConfig.commandHistorySize > 0) {
                     if (m_commandHistory.size() >= m_commandHistorySize)
                         m_commandHistory.erase(m_commandHistory.begin());
@@ -369,7 +369,7 @@ private:
         if (inlineCompletion)
             print("\r\n");
 
-        // No commands matching the input was found so print all instead
+        // No commands matching the input were found so print all instead
         if (inputCommandCounter == 0)
             return printAllCommands();
 
